@@ -1,0 +1,19 @@
+# Project 4: EKS Monitoring with Prometheus & Grafana
+
+## What I Built
+App on AWS EKS + Monitoring with Prometheus + Grafana + Alerts
+
+## Architecture
+User -> ALB -> EKS (2 Nodes) -> Pods (2 Replicas)
+Prometheus collects metrics -> Grafana shows Dashboard -> Alert if Pod Down
+
+## Tech Used
+AWS, EKS, Terraform, Docker, Kubernetes, Prometheus, Grafana, Helm
+
+## How To Run
+```bash
+terraform init
+terraform apply -auto-approve
+aws eks update-kubeconfig --region eu-west-2 --name jhansi-eks-cluster
+kubectl apply -f k8s/deployment.yaml
+helm install prometheus prometheus-community/kube-prometheus-stack -f monitoring/prometheus-values.yaml
