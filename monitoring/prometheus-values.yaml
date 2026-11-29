@@ -1,0 +1,10 @@
+prometheus:
+  prometheusSpec:
+    retention: 7d
+grafana:
+  enabled: true
+  adminPassword: "Jhansi123"
+  service:
+    type: LoadBalancer
+alertmanager:
+  enabled: true
