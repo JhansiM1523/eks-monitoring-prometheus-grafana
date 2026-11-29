@@ -1,19 +1,22 @@
-# Project 4: EKS Monitoring with Prometheus & Grafana
+# Project 4: EKS Monitoring
 
-## What I Built
-App on AWS EKS + Monitoring with Prometheus + Grafana + Alerts
+### My App + Monitoring on AWS
 
-## Architecture
-User -> ALB -> EKS (2 Nodes) -> Pods (2 Replicas)
-Prometheus collects metrics -> Grafana shows Dashboard -> Alert if Pod Down
+> I made a small App. I put it on AWS Kubernetes (EKS).
+> Then I added Prometheus to watch it, and Grafana to show graphs.
+> If App stops, I get an Alert.
 
-## Tech Used
-AWS, EKS, Terraform, Docker, Kubernetes, Prometheus, Grafana, Helm
+---
 
-## How To Run
-```bash
-terraform init
-terraform apply -auto-approve
-aws eks update-kubeconfig --region eu-west-2 --name jhansi-eks-cluster
-kubectl apply -f k8s/deployment.yaml
-helm install prometheus prometheus-community/kube-prometheus-stack -f monitoring/prometheus-values.yaml
+## Flow Chart - How It Works
+
+```mermaid
+flowchart TD
+    A[You - Open Website] --> B[Load Balancer]
+    B --> C[EKS Cluster]
+    C --> D[Pod 1 - My App]
+    C --> E[Pod 2 - My App]
+    D --> F[Prometheus - Watches App]
+    E --> F
+    F --> G[Grafana - Shows Graph]
+    F --> H[Alert - If App Down]
